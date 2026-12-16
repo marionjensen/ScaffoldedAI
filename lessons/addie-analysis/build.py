@@ -167,6 +167,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid va
 .steps li{background:var(--zone);border-radius:8px;padding:18px 20px;margin:0}
 .steps h3{margin:0 0 6px;font:700 20px/1.2 "Space Grotesk",sans-serif}
 .steps p{margin:0 0 12px}
+.do{margin:0 0 12px;padding-inline-start:1.3em}.do li{margin:4px 0}
 .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .cta .quiet{background:none;color:var(--strip);border:2px solid var(--strip)}
 .msg{display:block;font-size:15px;background:var(--bg);border:1px dashed var(--line);border-radius:6px;padding:10px 12px;margin:0 0 12px}
@@ -215,7 +216,13 @@ footer{color:var(--soft);font-size:14px;padding:24px 20px 48px;text-align:center
         <div class="cta"><button type="button" id="copystart">Copy start message</button><button type="button" class="quiet" id="copynotes">Copy my notes too</button></div>
         <p class="done" id="copied" aria-live="polite"></p></li>
       <li><h3>3. Open Claude</h3>
-        <p>Start a new chat, attach the tutor file, paste the start message, and send. Keep this page open so you can look back at the topics. When you stop, ask the tutor for a "where you are" note and save it for next time.</p>
+        <ul class="do">
+          <li><strong>Start</strong> a new chat.</li>
+          <li><strong>Attach</strong> the tutor file.</li>
+          <li><strong>Paste</strong> the start message.</li>
+          <li><strong>Hit send</strong> (or press Enter).</li>
+        </ul>
+        <p>Keep this page open so you can look back at the topics. When you stop, ask the tutor for a "where you are" note and save it for next time.</p>
         <div class="cta"><a href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude in a new tab</a></div></li>
     </ol>
   </section>
