@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Context Engineering: What Your AI Sees</title>
+<meta name="description" content="A reading companion to an Anthropic article on context engineering, followed by a conversation with an AI tutor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#14161c,#e9ecf5);--soft:light-dark(#4a5060,#aab1c4);--strip:#1240e0;--zone:light-dark(#eef2ff,#141a33);--line:light-dark(#d6ddf5,#26305a)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--strip);color:#fff;padding:40px 20px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font:700 clamp(34px,6vw,52px)/1.05 "Space Grotesk",sans-serif;margin:0 0 12px}
+header p{margin:0;font-size:18px;max-width:60ch;opacity:.92}
+main{padding:8px 20px 64px}
+.intro{border-bottom:1px solid var(--line);padding:24px 0 20px}
+.how{background:var(--zone);border-radius:8px;padding:16px 20px;margin:20px 0 0}
+.how ol{margin:8px 0 0;padding-inline-start:1.3em}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.progress{color:var(--soft);font-size:15px}
+.linkbtn{display:inline-flex;align-items:center;background:none;border:0;padding:0;color:var(--strip);font:600 16px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+:root:is([data-theme=dark]) .linkbtn{color:#8fa8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .linkbtn{color:#8fa8ff}}
+nav.toc{display:none;flex-direction:column;gap:4px;margin:12px 0 0;padding:12px 16px;border-left:3px solid var(--strip)}
+nav.toc.on{display:flex}
+nav.toc a{color:inherit}
+.topic{padding:36px 0 8px;border-bottom:1px solid var(--line)}
+.kicker{margin:0;color:var(--soft);font-size:15px;font-weight:600}
+h2{font:700 clamp(26px,4.5vw,34px)/1.15 "Space Grotesk",sans-serif;margin:4px 0 16px}
+blockquote{margin:16px 0;padding:4px 18px;border-left:4px solid var(--strip);background:var(--zone);border-radius:0 6px 6px 0}
+ul{padding-inline-start:1.3em}li{margin:6px 0}
+.notes{background:var(--zone);border-radius:8px;padding:16px 18px;margin:28px 0 20px}
+.notes label{font-weight:600}
+.notes label span{font-weight:400;color:var(--soft)}
+.hint{margin:4px 0 10px;color:var(--soft);font-size:15px}
+textarea{width:100%;font:16px/1.5 Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}
+button.next,.cta a,.cta button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--strip);color:#fff;font:600 17px Inter,sans-serif;text-decoration:none;cursor:pointer}
+button.next{margin:4px 0 28px}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.handoff{padding:40px 0 0}
+.steps{list-style:none;padding:0;margin:20px 0;display:grid;gap:16px}
+.steps li{background:var(--zone);border-radius:8px;padding:18px 20px;margin:0}
+.steps h3{margin:0 0 6px;font:700 20px/1.2 "Space Grotesk",sans-serif}
+.steps p{margin:0 0 12px}
+.do{margin:0 0 12px;padding-inline-start:1.3em}.do li{margin:4px 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cta .quiet{background:none;color:var(--strip);border:2px solid var(--strip)}
+.msg{display:block;overflow-wrap:anywhere;font-size:15px;background:var(--bg);border:1px dashed var(--line);border-radius:6px;padding:10px 12px;margin:0 0 12px}
+.done{color:var(--soft);font-size:15px}
+.topic a,.intro a{color:var(--strip)}
+:root:is([data-theme=dark]) :is(.topic,.intro) a{color:#8fa8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.topic,.intro) a{color:#8fa8ff}}
+.skim{color:var(--soft);font-size:15px}
+details.aside{border:1px solid var(--line);border-radius:8px;padding:0 16px;margin:16px 0}
+details.aside summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.aside[open]{padding-bottom:4px}
+footer{color:var(--soft);font-size:14px;padding:24px 20px 48px;text-align:center}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Context Engineering: What Your AI Sees</h1>
+  <p>A guided reading of one article, then a conversation with an AI tutor.</p>
+</div></header>
+<main><div class="wrap">
+  <div class="intro">
+    <p>This lesson is a reading companion. The reading is <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents</a>, an article from Anthropic's Applied AI team. It explains why the information you give an AI matters as much as the words you use to ask, and how to choose that information well.</p>
+<p>The article was written for people who build AI agents. Its ideas also apply to anyone who uses AI every day: long chats, uploaded files, custom instructions, and projects.</p>
+<p><strong>Choose how deep to go.</strong> All three ways count.</p>
+<ul><li><strong>Read it all.</strong> The article takes about 15 to 20 minutes. Use the topics below as a guide while you read.</li><li><strong>Read part of it.</strong> Pick the topics that matter most to you, and read just those sections.</li><li><strong>Scan it.</strong> Read the headings and the first sentence of each paragraph, then read the topics below. Five minutes is enough to talk it through with the tutor.</li></ul>
+<p>Each topic below tells you which part of the article it covers, gives you the big idea in a few sentences, and suggests something to look for as you read. Where a section is mostly for people who build agents, the topic says so, and you can skim it. These notes point you to the article. They don't replace it.</p>
+    <div class="how">
+      <strong>How this works</strong>
+      <ol>
+        <li>Read the article as deeply as you like, with the topics below as your guide.</li>
+        <li>Jot notes in the boxes if they help you. They stay in this browser only.</li>
+        <li>At the end, download the tutor and talk it through with Claude.</li>
+      </ol>
+    </div>
+    <div class="controls">
+      <span class="progress" id="progress" aria-live="polite"></span>
+      <button class="linkbtn" id="showall" type="button" aria-expanded="false">Show all topics</button>
+      <button class="linkbtn" id="tocbtn" type="button" aria-expanded="false" aria-controls="toc">Jump to a topic</button>
+      <a class="linkbtn" href="#handoff" id="skip">Skip to the tutor</a>
+    </div>
+    <nav class="toc" id="toc" aria-label="Topics"><a href="#topic-1">1. From prompts to context</a><a href="#topic-2">2. Why more context isn&#x27;t better</a><a href="#topic-3">3. What good context looks like</a><a href="#topic-4">4. The right information at the right time</a><a href="#topic-5">5. Long tasks: compaction, notes, and helpers</a><a href="#topic-6">6. The one idea to keep</a></nav>
+  </div>
+
+  
+<section class="topic" id="topic-1" data-i="0">
+  <p class="kicker">Topic 1 of 6</p>
+  <h2>From prompts to context</h2>
+  <p><em>In the article: "Context engineering vs. prompt engineering"</em></p>
+<p>Prompt engineering is about wording: how to phrase instructions so the AI does what you want. Context engineering is broader. It covers everything the AI sees when it answers, including instructions, tools, files, examples, and the whole conversation so far.</p>
+<p>The context also changes as you go. Every turn adds something new, so deciding what the AI should see is never a one-time job.</p>
+<p><strong>Read for:</strong> What does the article say goes into "context," besides the prompt itself?</p>
+<p><strong>In everyday use:</strong> When you chat with an AI, your latest message is a small part of what it sees. The earlier messages, the files you attached, and any saved instructions are all part of the context too.</p>
+<details class="aside"><summary>For builders</summary><p>The article frames context engineering as the natural next step after prompt engineering, because agents run over many turns and each turn creates new information that has to be sorted for the next one.</p></details>
+  <div class="notes">
+    <label for="note-1">Your notes <span>(optional)</span></label>
+    <p class="hint">Say what you learned in your own words, or write down a question you still have. The tutor can use either.</p>
+    <textarea id="note-1" data-n="1" rows="3"></textarea>
+  </div>
+  <button class="next" type="button" data-i="0">Continue to Topic 2</button>
+</section>
+
+<section class="topic" id="topic-2" data-i="1" hidden>
+  <p class="kicker">Topic 2 of 6</p>
+  <h2>Why more context isn&#x27;t better</h2>
+  <p><em>In the article: "Why context engineering is important to building capable agents"</em></p>
+<p><em>Not building agents? Read the first few paragraphs, then skim the part about how models are built.</em></p>
+<p>It's tempting to give an AI everything, just in case. The article explains why that backfires. As the context gets longer, the AI gets worse at finding and using what's in it. The article calls this <strong>context rot</strong>.</p>
+<p>It compares the AI's attention to human working memory. There's only so much to go around, and every extra piece of information uses some of it. The decline is gradual, not a sudden drop.</p>
+<p><strong>Read for:</strong> Why does the article treat context as a limited budget rather than a bigger-is-better space?</p>
+<p><strong>In everyday use:</strong> If a long chat starts to forget your earlier instructions or mix up details, context rot may be part of the reason. More information isn't always more help.</p>
+<details class="aside"><summary>For builders</summary><p>The article ties this to how transformers work. Every token relates to every other token, so the number of relationships grows much faster than the length. Models also see fewer very long sequences in training.</p></details>
+  <div class="notes">
+    <label for="note-2">Your notes <span>(optional)</span></label>
+    <p class="hint">Say what you learned in your own words, or write down a question you still have. The tutor can use either.</p>
+    <textarea id="note-2" data-n="2" rows="3"></textarea>
+  </div>
+  <button class="next" type="button" data-i="1">Continue to Topic 3</button>
+</section>
+
+<section class="topic" id="topic-3" data-i="2" hidden>
+  <p class="kicker">Topic 3 of 6</p>
+  <h2>What good context looks like</h2>
+  <p><em>In the article: "The anatomy of effective context"</em></p>
+<p><em>Not building agents? Read the parts on system prompts and examples, and skim the part on tools.</em></p>
+<p>The article's guiding idea is to find the smallest set of high-signal information that makes the result you want most likely. It looks at three parts of context.</p>
+<ul><li><strong>Instructions</strong> should sit at the right altitude. Too rigid, and they break on cases you didn't plan for. Too vague, and the AI has to guess what you meant.</li><li><strong>Tools</strong> should be few, clear, and distinct. If a person couldn't tell which tool to use, neither can the AI.</li><li><strong>Examples</strong> still work well. A few varied, typical examples teach more than a long list of rules for every edge case.</li></ul>
+<p><strong>Read for:</strong> What are the two ways instructions can miss the "right altitude," and what goes wrong with each?</p>
+<p><strong>In everyday use:</strong> Custom instructions and project instructions are system prompts. A short, clear set of instructions with one or two good examples often beats a page of rules.</p>
+<details class="aside"><summary>For builders</summary><p>The article suggests starting with a minimal prompt on the best model you have, then adding instructions only for the failures you actually see. Minimal doesn't mean short. It means nothing unneeded.</p></details>
+  <div class="notes">
+    <label for="note-3">Your notes <span>(optional)</span></label>
+    <p class="hint">Say what you learned in your own words, or write down a question you still have. The tutor can use either.</p>
+    <textarea id="note-3" data-n="3" rows="3"></textarea>
+  </div>
+  <button class="next" type="button" data-i="2">Continue to Topic 4</button>
+</section>
+
+<section class="topic" id="topic-4" data-i="3" hidden>
+  <p class="kicker">Topic 4 of 6</p>
+  <h2>The right information at the right time</h2>
+  <p><em>In the article: "Context retrieval and agentic search"</em></p>
+<p><em>Not building agents? You can skim this section of the article. The everyday note below covers what you need.</em></p>
+<p>There are two ways to give an AI information. You can load it all up front, or you can give the AI a way to find things when it needs them. The article calls the second way <strong>just-in-time</strong> context: the AI keeps lightweight pointers, like file names or links, and opens only what the task needs.</p>
+<p>Just-in-time is slower and needs good guidance, so the article also describes a hybrid. Load a little up front, and let the AI explore for the rest. Its advice for choosing is to do the simplest thing that works.</p>
+<p><strong>Read for:</strong> What does the AI keep in context when it works just in time, and what does it leave out?</p>
+<p><strong>In everyday use:</strong> Attaching twenty documents "just in case" is the load-everything approach. Attaching the two that matter, and saying where the rest are, is closer to just in time.</p>
+<details class="aside"><summary>For builders</summary><p>The article uses Claude Code as its example. It loads a project's instruction file up front, then searches files as needed instead of reading the whole codebase. File names, folders, and timestamps act as signals of what matters.</p></details>
+  <div class="notes">
+    <label for="note-4">Your notes <span>(optional)</span></label>
+    <p class="hint">Say what you learned in your own words, or write down a question you still have. The tutor can use either.</p>
+    <textarea id="note-4" data-n="4" rows="3"></textarea>
+  </div>
+  <button class="next" type="button" data-i="3">Continue to Topic 5</button>
+</section>
+
+<section class="topic" id="topic-5" data-i="4" hidden>
+  <p class="kicker">Topic 5 of 6</p>
+  <h2>Long tasks: compaction, notes, and helpers</h2>
+  <p><em>In the article: "Context engineering for long-horizon tasks"</em></p>
+<p><em>Not building agents? Read the parts on compaction and note-taking, and skim the part on sub-agents.</em></p>
+<p>Some tasks run longer than any context can hold. The article gives three ways to handle them.</p>
+<ul><li><strong>Compaction:</strong> when the context is nearly full, summarize it, keep the important decisions, and start fresh from the summary.</li><li><strong>Structured notes:</strong> the AI writes notes outside its context, like a to-do list or a notes file, and rereads them later.</li><li><strong>Sub-agents:</strong> a lead AI hands focused jobs to helpers. Each helper works in a clean context and reports back a short summary.</li></ul>
+<p>Each one fits a different kind of task.</p>
+<p><strong>Read for:</strong> Which technique does the article match to which kind of task?</p>
+<p><strong>In everyday use:</strong> Asking a chat to "summarize where we are" and starting a new chat with that summary is compaction by hand. Keeping a running notes document that you share with the AI each session is structured note-taking.</p>
+<details class="aside"><summary>For builders</summary><p>The article's notes example is Claude playing Pokémon: it kept notes on its progress across thousands of steps and picked up where it left off after its context was reset. Sub-agents may use many thousands of tokens each but return summaries of about one to two thousand.</p></details>
+  <div class="notes">
+    <label for="note-5">Your notes <span>(optional)</span></label>
+    <p class="hint">Say what you learned in your own words, or write down a question you still have. The tutor can use either.</p>
+    <textarea id="note-5" data-n="5" rows="3"></textarea>
+  </div>
+  <button class="next" type="button" data-i="4">Continue to Topic 6</button>
+</section>
+
+<section class="topic" id="topic-6" data-i="5" hidden>
+  <p class="kicker">Topic 6 of 6</p>
+  <h2>The one idea to keep</h2>
+  <p><em>In the article: "Conclusion"</em></p>
+<p>The article ends where it began. The job has shifted from writing the perfect prompt to choosing what goes into the AI's limited attention at each step. As models improve, they need less step-by-step direction, but context stays a limited resource worth guarding.</p>
+<p><strong>Read for:</strong> What does the article expect to change as models get smarter, and what does it expect to stay the same?</p>
+<p><strong>In everyday use:</strong> Before you add something to a chat, ask whether it helps the AI with this task. If it doesn't, leave it out.</p>
+  <div class="notes">
+    <label for="note-6">Your notes <span>(optional)</span></label>
+    <p class="hint">Say what you learned in your own words, or write down a question you still have. The tutor can use either.</p>
+    <textarea id="note-6" data-n="6" rows="3"></textarea>
+  </div>
+  <button class="next" type="button" data-i="5">Finish and meet your tutor</button>
+</section>
+
+  <section class="handoff" id="handoff" hidden>
+    <p class="kicker">Next step</p>
+    <h2>Talk it through with your tutor</h2>
+    <p>Reading is the start. The tutor will ask you questions about what you read, send you back to the article when you're stuck, and give you a real situation to work through. It won't lecture. You'll need a Claude account.</p>
+    <ol class="steps">
+      <li><h3>1. Download the tutor</h3>
+        <p>One file. It tells Claude how to be your tutor for this lesson.</p>
+        <div class="cta"><a href="context-engineering-tutor.md" download>Download the tutor file</a></div></li>
+      <li><h3>2. Copy your start message</h3>
+        <p>It includes the article's link, so Claude can read the same article you did.</p>
+        <code class="msg" id="startmsg">Be the tutor described in this file. I&#x27;ve read some or all of the article &quot;Effective context engineering for AI agents&quot; and I&#x27;m ready to talk it through. Please read the article here, so we&#x27;re working from the same text: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents</code>
+        <div class="cta"><button type="button" id="copystart">Copy start message</button><button type="button" class="quiet" id="copynotes">Copy my notes too</button></div>
+        <p class="done" id="copied" aria-live="polite"></p></li>
+      <li><h3>3. Open Claude</h3>
+        <ul class="do">
+          <li><strong>Start</strong> a new chat.</li>
+          <li><strong>Attach</strong> the tutor file.</li>
+          <li><strong>Paste</strong> the start message.</li>
+          <li><strong>Hit send</strong> (or press Enter).</li>
+        </ul>
+        <p>Keep this page open so you can look back at the topics. When you stop, ask the tutor for a "where you are" note and save it for next time.</p>
+        <div class="cta"><a href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude in a new tab</a></div></li>
+    </ol>
+  </section>
+</div></main>
+<footer>Part of <a href="https://github.com/marionjensen/ScaffoldedAI">ScaffoldedAI</a>.</footer>
+<script>
+{
+const KEY='context-engineering';
+const topics=[...document.querySelectorAll('.topic')];
+const handoff=document.getElementById('handoff');
+const progress=document.getElementById('progress');
+const showall=document.getElementById('showall');
+const total=6;
+let store={};
+try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){store={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let shown=Math.min(Math.max(store.shown||1,1),total+1);
+
+function render(){
+  topics.forEach((t,i)=>{t.hidden=i>=shown});
+  handoff.hidden=shown<=total;
+  const all=shown>total;
+  progress.textContent=all?'All '+total+' topics open':'Topic '+shown+' of '+total;
+  showall.textContent=all?'Show one at a time':'Show all topics';
+  showall.setAttribute('aria-expanded',String(all));
+  topics.forEach((t,i)=>{t.querySelector('.next').hidden=all&&i<total-1});
+}
+function open(n){shown=Math.max(shown,n);store.shown=shown;save();render()}
+
+document.querySelectorAll('button.next').forEach(b=>b.addEventListener('click',()=>{
+  const i=+b.dataset.i;open(i+2);
+  const target=i+1<total?topics[i+1]:handoff;
+  target.scrollIntoView();target.querySelector('h2').focus({preventScroll:true});
+}));
+document.querySelectorAll('.topic h2,.handoff h2').forEach(h=>h.tabIndex=-1);
+
+showall.addEventListener('click',()=>{
+  if(shown>total){shown=1;store.shown=1;save();render();window.scrollTo(0,0)}else{open(total+1)}
+});
+const toc=document.getElementById('toc'),tocbtn=document.getElementById('tocbtn');
+tocbtn.addEventListener('click',()=>{const on=toc.classList.toggle('on');tocbtn.setAttribute('aria-expanded',String(on))});
+toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const n=+a.getAttribute('href').split('-')[1];open(n)});
+document.getElementById('skip').addEventListener('click',()=>open(total+1));
+if(/^#topic-\d+$/.test(location.hash))open(+location.hash.split('-')[1]);
+if(location.hash==='#handoff')open(total+1);
+
+store.notes=store.notes||{};
+document.querySelectorAll('textarea[data-n]').forEach(ta=>{
+  ta.value=store.notes[ta.dataset.n]||'';
+  ta.addEventListener('input',()=>{store.notes[ta.dataset.n]=ta.value;save()});
+});
+
+const copied=document.getElementById('copied');
+async function copy(text,label){
+  try{await navigator.clipboard.writeText(text);copied.textContent=label+' copied. Paste it into Claude.'}
+  catch(e){copied.textContent='Copy did not work here. Select the text and copy it yourself.'}
+}
+document.getElementById('copystart').addEventListener('click',()=>copy(document.getElementById('startmsg').textContent,'Start message'));
+document.getElementById('copynotes').addEventListener('click',()=>{
+  const lines=topics.map(t=>{const n=t.id.split('-')[1];const v=(store.notes[n]||'').trim();return v?'Topic '+n+', '+t.querySelector('h2').textContent+': '+v:''}).filter(Boolean);
+  const msg=document.getElementById('startmsg').textContent;
+  copy(lines.length?msg+'\n\nMy notes from the reading:\n'+lines.join('\n'):msg,lines.length?'Start message and notes':'Start message (no notes yet)');
+});
+render();
+}
+</script>
+</body>
+</html>
