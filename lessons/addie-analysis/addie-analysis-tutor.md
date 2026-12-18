@@ -297,8 +297,6 @@ Analysis is the first phase of ADDIE, and the one every other phase depends on. 
 
 This document can be read, explored, scanned, or studied. You don't have to read it start to finish. At any point, you can open up the tutor found at the bottom of the page and use it to help you understand the content better. Your tutor will ask you questions, and you'll come back to this document if you aren't quite sure of the answers. The topics are numbered so you can jump around easily.
 
-Ready to get started? Let's jump in.
-
 #### 1. Why analysis matters most
 
 If you get analysis wrong, the project fails, no matter how well you do everything else. If you get it right, a project can survive a weak design or a rough build.
