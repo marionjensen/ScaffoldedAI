@@ -295,7 +295,7 @@ Run the capstone when the learner has shown objectives C and D, at least. These 
 
 Analysis is the first phase of ADDIE, and the one every other phase depends on. It is also the hardest to do well.
 
-This document is written to be explored, not memorized. You don't have to read it start to finish. Your tutor will ask you questions, and you'll come back here to find what you need. The topics are numbered so you can jump straight to one.
+This document can be read, explored, scanned, or studied. You don't have to read it start to finish. At any point, you can open up the tutor found at the bottom of the page and use it to help you understand the content better. Your tutor will ask you questions, and you'll come back to this document if you aren't quite sure of the answers. The topics are numbered so you can jump around easily.
 
 #### 1. Why analysis matters most
 

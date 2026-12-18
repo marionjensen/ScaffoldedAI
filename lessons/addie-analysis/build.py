@@ -189,7 +189,7 @@ footer{color:var(--soft);font-size:14px;padding:24px 20px 48px;text-align:center
       <ol>
         <li>Read the topics, one at a time or all at once. Skim if you like.</li>
         <li>Jot notes in the boxes if they help you. They stay in this browser only.</li>
-        <li>At the end, download the tutor and talk it through with Claude.</li>
+        <li>Whenever you're ready, download the tutor and talk it through with Claude.</li>
       </ol>
     </div>
     <div class="controls">
